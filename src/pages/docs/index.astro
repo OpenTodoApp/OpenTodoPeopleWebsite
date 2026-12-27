@@ -1,0 +1,39 @@
+---
+// Docs: the guides of the site. The app's own docs live in its repository.
+import Base from '../../layouts/Base.astro';
+const groups = [
+  { title: 'Start', guides: [
+    { href: '/run/', title: 'Run it', text: 'One Docker command, the setup code, the variables, the AI and backups.' },
+    { href: '/run/install/', title: 'Install', text: 'One card per platform: home servers, server panels, cloud, Kubernetes, packages.' },
+  ] },
+  { title: 'Use it', guides: [
+    { href: '/docs/guide/', title: 'Guide', text: 'What each part of People is for and how to use it: Today, promises, circles, Orbit, contacts, privacy.' },
+    { href: '/features/', title: 'Features', text: 'Everything People does, with its API, MCP tools and commands.' },
+  ] },
+  { title: 'With your assistant and scripts', guides: [
+    { href: '/docs/agents-without-a-key/', title: 'No AI key? Use your assistant', text: 'Connect Claude or another assistant over MCP and let it do the thinking on your subscription.' },
+    { href: '/docs/claude/', title: 'People in Claude', text: 'Add People to Claude on the web, computer and phone, or to Claude Code with its plugin, and the skills for any agent.' },
+    { href: '/agents/', title: 'People and your agents', text: 'Tokens, the REST API, the MCP server and the otpe command line.' },
+    { href: '/docs/api/', title: 'API reference', text: 'Every route of the REST API, from its OpenAPI description.' },
+  ] },
+] as const;
+---
+<Base title="Docs" description="Guides for OpenTodo People: run it on your own server, connect your assistant over MCP instead of an AI key, and use the API, MCP and the otpe command line.">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Guides</h1>
+    </div>
+  </div>
+  <section class="lp-sec docs-sec">
+    <div class="wrap">
+      {groups.map((g) => (
+        <Fragment>
+          <h2 class="docs-group">{g.title}</h2>
+          <ul class="docs-grid">
+            {g.guides.map((d) => <li><a href={d.href}><strong>{d.title}</strong><span>{d.text}</span></a></li>)}
+          </ul>
+        </Fragment>
+      ))}
+    </div>
+  </section>
+</Base>

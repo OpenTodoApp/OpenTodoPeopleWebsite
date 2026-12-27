@@ -1,0 +1,45 @@
+# Dependency updates, as in OpenTodo: weekly, one grouped pull request per ecosystem. A version is proposed
+# once it has been public for 7 days (30 for a new major); security updates are not delayed.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    # Playwright's version is tied to the runner and its Chromium (.github/workflows/checks.yml).
+    ignore:
+      - dependency-name: "@playwright/test"
+      - dependency-name: playwright-core
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    # Node stays on a long-term support version and nginx on its stable branch (even numbers): the next one of each is
+    # chosen by hand. New builds of the pinned tags are still proposed.
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+      - dependency-name: nginx
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      base-images:
+        patterns: ["*"]

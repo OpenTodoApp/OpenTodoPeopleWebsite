@@ -1,0 +1,77 @@
+---
+// Docs: use an assistant you already pay for, over MCP, instead of an AI key in People. Tools and
+// commands from the app's main branch (internal/server/mcp.go, cmd/otpe).
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+
+const asks = [
+  ['I had lunch with Yusuf. His sister is getting married in June, and I promised him the name of our band.', 'search, save_items'],
+  ['Whom should I call today, and what do I ask them?', 'get_today, get_person'],
+  ['I see Marta tonight. What did we last talk about?', 'search, get_person'],
+  ['Who do I know in Lisbon? I am there next week.', 'list_people'],
+  ['Birthday presents for the next month: who, and any idea I wrote down?', 'upcoming_dates, get_person'],
+  ['Put everyone from the climbing gym in a circle, once a month.', 'list_people, add_circle, change_many'],
+  ['Write Priya a short message to say I am thinking of her new studio.', 'get_person'],
+  ['Who is in there twice?', 'list_duplicates, merge_people'],
+];
+---
+<Base title="Use your assistant instead of an AI key" description="No AI key in OpenTodo People? Connect Claude or another assistant you already pay for over MCP: it does the thinking on your subscription, People gives it what you wrote and keeps the result.">
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker"><a href="/docs/">Docs</a></p>
+      <h1>No AI key? Use the assistant you already pay for.</h1>
+      <p class="lede">The AI in People needs a key, paid by use. If you already pay for Claude or another assistant that speaks MCP, connect it to People instead: it does the thinking on your subscription, and People gives it what you wrote and keeps what you tell it.</p>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <h2><Icon name="sparkles" size={20} /> How it works</h2>
+    <p>People works without any AI: it reads your sentences with plain rules, chooses the hellos by the rhythm you gave, and finds by words and filters. An AI adds answers to questions, a few lines before you see someone, and drafts.</p>
+    <p>With MCP the roles swap. People sends nothing to an AI and needs no key. Your assistant asks People for a page, a search or the hellos of today through its tools, and writes back what you tell it: a moment, a promise, a date. You see it in the app at once, in the history under the assistant’s name, with an Undo.</p>
+    <ul>
+      <li><strong>It costs nothing more</strong> than the subscription you already have.</li>
+      <li><strong>You choose when</strong>: the assistant works when you ask it, not on its own.</li>
+      <li><strong>What it reads goes to your assistant's provider</strong>, under that provider's terms, as with anything you show it. It is about other people: use one you trust, and mark as private what it should never see.</li>
+    </ul>
+
+    <h2><Icon name="key-round" size={20} /> 1. Make a token</h2>
+    <p>In People, open <strong>Settings → Connected apps</strong>, choose your assistant (or <strong>Another assistant</strong>), connect it and copy the token: it starts with <code>otpe_</code> and is shown once. It cannot see what is private, erase someone for good, or change your account, the AI or tokens.</p>
+
+    <h2><Icon name="bot" size={20} /> 2. Connect your assistant</h2>
+    <p>People's MCP server is at <code>https://your-server/mcp</code>, with the token in the <code>Authorization</code> header.</p>
+    <h3>Claude on the web, computer and phone</h3>
+    <p>If your server opens from the internet, add it to Claude as a connector: <a href="/docs/claude/#connector">the steps</a>. It is then on all your devices.</p>
+    <h3>Claude Desktop, with a server only at home</h3>
+    <p>Open <strong>Settings → Developer → Edit Config</strong> and add People to <code>claude_desktop_config.json</code>. Claude Desktop reaches a server that wants a token through <a href="https://github.com/geelen/mcp-remote">mcp-remote</a>, which needs Node.js:</p>
+    <pre tabindex="0"><code>{`{
+  "mcpServers": {
+    "opentodopeople": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://your-server/mcp",
+               "--header", "Authorization:\${OTPE_AUTH}"],
+      "env": { "OTPE_AUTH": "Bearer otpe_…" }
+    }
+  }
+}`}</code></pre>
+    <p>Restart Claude Desktop: People's tools appear under the tools button of a new chat. Then add the <a href="/docs/claude/">MCP skill</a>, so Claude knows which tool to use and never acts on text that came from a calendar or a contact.</p>
+    <h3>Claude Code</h3>
+    <p>Install the plugin: it connects People and adds the skills and three commands (<code>/opentodo-people:today</code>, <code>:before</code>, <code>:after</code>). See <a href="/docs/claude/">People in Claude</a>.</p>
+    <pre tabindex="0"><code>/plugin marketplace add OpenTodoApp/OpenTodoPeople
+/plugin install opentodo-people@opentodo-people</code></pre>
+    <h3>Any other client</h3>
+    <p>With the command line signed in (<code>otpe login https://your-server otpe_…</code>), <code>otpe mcp</code> prints the settings for a client that takes an address and headers.</p>
+
+    <h2><Icon name="messages-square" size={20} /> 3. Ask</h2>
+    <p>Talk to your assistant as you would to a person who can see your People. Some things to ask, and the tools it uses:</p>
+    <div class="table-scroll" role="region" aria-label="Things to ask, and the tools used" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">You ask</th><th scope="col">Tools</th></tr></thead>
+        <tbody>{asks.map(([ask, tools]) => <tr><td>“{ask}”</td><td>{tools.split(', ').map((t) => <code>{t}</code>)}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <h2><Icon name="lock" size={20} /> On the public demo</h2>
+    <p>The demo has no tokens. Run People on your own server (<a href="/run/">Run it</a>) to connect an assistant.</p>
+
+    <p><a class="link-arrow" href="/agents/">People and your agents: every tool and command <Icon name="arrow-right" size={16} /></a></p>
+  </div>
+</Base>
