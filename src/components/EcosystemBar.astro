@@ -1,0 +1,23 @@
+---
+// The ecosystem bar: one thin line above the header on every page, naming the four apps of the
+// OpenTodo ecosystem with their marks, People marked as the one you are on. The same bar would sit on
+// every site of the ecosystem; it is the first thing that says People belongs to OpenTodo.
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import { ECOSYSTEM, ECOSYSTEM_PAGE } from '../lib/site';
+import { site } from '../i18n';
+const { lang, t, to } = site(Astro.url.pathname);
+// The websites of the other apps have a home in Italian too.
+const apps = ECOSYSTEM.map((a) => ({ ...a, href: a.id === 'people' ? to(a.href) : lang === 'en' ? a.href : `${a.href}/${lang}/` }));
+---
+<nav class="eco-bar" aria-label={t.chrome.ecosystem}>
+  <div class="wrap eco-bar-inner">
+    <span class="eco-bar-label">{t.chrome.ecosystem}</span>
+    <ul>
+      {apps.map((a) => (
+        <li><a href={a.href} aria-current={a.id === 'people' ? 'page' : undefined}><Mark app={a.id} size={15} /><span>{a.name.replace('OpenTodo ', '')}</span></a></li>
+      ))}
+    </ul>
+    <a class="eco-bar-more" href={ECOSYSTEM_PAGE} hreflang={lang === 'en' ? undefined : 'en'}>{t.chrome.fit} <Icon name="arrow-right" size={14} /></a>
+  </div>
+</nav>

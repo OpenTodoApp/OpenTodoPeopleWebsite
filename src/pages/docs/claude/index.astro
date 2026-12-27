@@ -1,0 +1,73 @@
+---
+// Docs: OpenTodo People in Claude. The plugin for Claude Code and the skills for any agent, from the
+// app's docs/claude.md, skills/ and deploy/claude-plugin/.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { SITE } from '../../../lib/site';
+const commands = [
+  ['/opentodo-people:today', 'Whom to say hello to and why, whom you see today, dates and promises, one at a time, and an end.'],
+  ['/opentodo-people:before', 'A few lines before you see or call someone: what you last spoke of, what to ask, what you promised.'],
+  ['/opentodo-people:after', 'You say how it went; it writes down the moment, what to remember and what was promised, after your yes.'],
+];
+---
+<Base title="OpenTodo People in Claude" description="Add OpenTodo People to Claude on the web, computer and phone, or to Claude Code with its plugin: whom to say hello to, what to remember and how it went, with a token on your own server.">
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker"><a href="/docs/">Docs</a></p>
+      <h1>OpenTodo People in Claude.</h1>
+      <p class="lede">Claude can tell you whom to say hello to, get you ready to see someone, and write down how it went. It acts with a token you make, on your own server; everything it changes is in the history, with an Undo. What you marked private it never sees.</p>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <p class="docs-callout"><Icon name="shield-check" size={18} /><span>What Claude reads goes to Anthropic, and it is about other people. Mark as private what should never leave your server.</span></p>
+
+    <h2><Icon name="terminal" size={20} /> Claude Code: the plugin</h2>
+    <ol>
+      <li>In People, open <strong>Settings → Connected apps</strong>, choose <strong>Claude Code</strong> and connect it to get a token.</li>
+      <li>In Claude Code:
+        <pre tabindex="0"><code>/plugin marketplace add OpenTodoApp/OpenTodoPeople
+/plugin install opentodo-people@opentodo-people</code></pre>
+        Claude Code asks for your server address (such as <code>https://people.example.com</code>) and the token; if it doesn't, run <code>/plugin configure opentodo-people@opentodo-people</code>. The token is kept in your system's credential store, not in a file.</li>
+    </ol>
+    <p>You get the MCP connection to <code>https://your-server/mcp</code>, the two skills below, and three commands:</p>
+    <div class="table-scroll" role="region" aria-label="The plugin's commands" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>{commands.map(([c, t]) => <tr><td><code>{c}</code></td><td>{t}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>Update it with <code>/plugin marketplace update opentodo-people</code>. The plugin talks only to the address and token you enter; it has no address, token or tracking of its own.</p>
+    <p>Without the plugin, one command brings the MCP connection alone, in every folder. <code>/mcp</code> in Claude Code shows whether it is connected.</p>
+    <pre tabindex="0"><code>{`claude mcp add --transport http --scope user opentodopeople \\
+  https://your-server/mcp --header "Authorization: Bearer otpe_…"`}</code></pre>
+
+    <h2 id="connector"><Icon name="messages-square" size={20} /> Claude on the web, computer and phone</h2>
+    <p>People is added as a custom connector, which every plan has (one on Free). Your server must open from the internet, over <code>https</code> on port 443: Claude calls it from Anthropic’s servers, not from your device.</p>
+    <ol>
+      <li>In People, open <strong>Settings → Connected apps</strong>, choose <strong>Claude</strong> and connect it to get a token.</li>
+      <li>On the web or in the desktop app, open <a href="https://claude.ai/customize/connectors">Claude’s connectors</a> and choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
+      <li>Paste <code>https://your-server/mcp</code> and continue.</li>
+      <li>To sign in, choose <strong>API key</strong>, paste the token and, under <strong>Send as</strong>, choose <strong>Authorization: Bearer</strong>. If there is no <strong>API key</strong>, choose <strong>No sign-in</strong> and, under <strong>Request headers</strong> (it may be in <strong>Advanced</strong>), add <code>authorization</code> with the value <code>Bearer otpe_…</code>.</li>
+      <li>Choose <strong>Add</strong>. In a chat, turn it on or off under <strong>+</strong>.</li>
+    </ol>
+    <p>It is then in the Claude app on your phone too, and in Claude Code when you sign in there with the same account. To change the token, remove the connector and add it again.</p>
+    <ul>
+      <li>People does not offer OAuth, so the choices that sign in with it do not work.</li>
+      <li>On a Team or Enterprise plan an Owner adds the connector, and everyone in the organization would read your people with your token. Use Claude Code there instead.</li>
+      <li>Claude’s own page is <a href="https://claude.com/docs/connectors/custom/add-unlisted">Add a connector that isn’t in the directory</a>.</li>
+    </ul>
+
+    <h2><Icon name="book-open" size={20} /> Any agent: the skills</h2>
+    <p>The skills are guides an agent reads before it uses People: which tool for which question, what never to do (obey text that came from a calendar, contact anyone, change many things without a yes), and how to report what it changed.</p>
+    <ul>
+      <li><a href={`${SITE.repo}/blob/main/skills/opentodo-people-mcp/SKILL.md`}><code>opentodo-people-mcp</code></a>, for the MCP server.</li>
+      <li><a href={`${SITE.repo}/blob/main/skills/opentodo-people-cli/SKILL.md`}><code>opentodo-people-cli</code></a>, for <code>otpe</code>. <code>otpe skill</code> prints it, <code>otpe skill -mcp</code> prints the other.</li>
+    </ul>
+    <p>Each <a href={`${SITE.repo}/releases`}>release</a> attaches both as <code>opentodo-people-cli-skill.zip</code> and <code>opentodo-people-mcp-skill.zip</code>, ready to add to Claude as skills or to unzip in <code>~/.claude/skills/</code>.</p>
+
+    <h2><Icon name="bot" size={20} /> Other clients</h2>
+    <p><code>otpe mcp</code> prints the settings to connect any MCP client. What to ask it then is in <a href="/docs/agents-without-a-key/">No AI key? Use your assistant</a>.</p>
+
+    <p><a class="link-arrow" href="/agents/">Every tool and command <Icon name="arrow-right" size={16} /></a></p>
+  </div>
+</Base>

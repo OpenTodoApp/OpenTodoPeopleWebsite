@@ -1,0 +1,70 @@
+---
+// /features/: every feature of People on the app's main branch, a card each as on OpenTodo Family's website, many with a real screen. A card's title leads to
+// the guide that explains it, and its last line opens how to reach it from the REST API, MCP and the otpe command line (src/lib/features.ts).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Shot from '../components/Shot.astro';
+import { groupsIn } from '../lib/features';
+import { SITE } from '../lib/site';
+import { routeHref } from '../lib/openapi';
+import type { IconName } from '../lib/icons';
+import { fill, site } from '../i18n';
+const { lang, t, to, hreflang } = site(Astro.url.pathname);
+const w = t.features;
+const groups = groupsIn(lang);
+const count = groups.reduce((n, g) => n + g.features.length, 0);
+/** Where a card's title leads: a page of the guide in the page's language, or an address as it is. */
+const guide = (g: string) => (/^(https:|\/)/.test(g) ? g : to(`/docs/guide/${g}/`));
+const rows = [['api', 'API'], ['mcp', 'MCP'], ['cli', 'CLI']] as const;
+---
+<Base title={w.title} description={fill(w.description, { count: String(count) })}>
+  <div class="page-head feat-head">
+    <div class="wrap">
+      <h1>{w.h1}</h1>
+      <nav class="feat-jump" aria-label={w.groups}>
+        {groups.map((g) => <a href={`#${g.id}`}>{g.title} <span>{g.features.length}</span></a>)}
+      </nav>
+    </div>
+  </div>
+
+  {groups.map((g, i) => (
+    <section class:list={['feat-group', { 'lp-band': i % 2 === 0 }]} id={g.id} aria-labelledby={`${g.id}-title`}>
+      <div class="wrap">
+        <header class="feat-group-head"><h2 id={`${g.id}-title`}>{g.title}</h2></header>
+        <ul class="fam-feats">
+          {g.features.map((f) => (
+            <li class:list={['fam-feat', { 'fam-wide': f.wide }]} id={f.id}>
+              <div>
+                {f.icon && <Icon name={f.icon as IconName} size={22} />}
+                <h3><a href={guide(f.guide)} hreflang={hreflang(guide(f.guide))}>{f.title}</a></h3>
+                <p>{f.text}</p>
+                {f.access.only && <p>{f.access.only}</p>}
+                {!f.access.only && (
+                  <details class="feat-ways">
+                    <summary>{w.reach}</summary>
+                    <dl class="feat-access">
+                      {rows.map(([k, label]) => f.access[k] && (
+                        <div><dt>{label}</dt><dd>{f.access[k]!.map((x) => { const href = k === 'api' ? routeHref(x) : undefined; return href ? <a href={href} hreflang={hreflang(href)}><code>{x}</code></a> : <code>{x}</code>; })}</dd></div>
+                      ))}
+                    </dl>
+                  </details>
+                )}
+              </div>
+              {f.shot && <figure class:list={['fam-pic', { 'fam-pic-end': f.end }]}><Shot name={f.shot} alt={f.alt!} widths={f.wide ? [640, 960, 1280] : [320, 480, 780]} sizes={f.wide ? '(min-width: 1024px) 720px, 90vw' : '272px'} /></figure>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="lp-end" aria-labelledby="end-title">
+    <div class="wrap">
+      <h2 id="end-title">{w.end}</h2>
+      <div class="cta-row center lp-ctas">
+        <a class="btn btn-primary btn-large" href={SITE.demo}>{t.chrome.demo} <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-secondary btn-large" href="/agents/" hreflang={hreflang('/agents/')}>{w.agents}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,29 @@
+---
+// /learn/: real cases, each with a picture. The features they use come second, on the case's page.
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import { caseHref, cases } from '../../lib/learn';
+const all = await cases();
+const description = 'What OpenTodo People is good for, one real case at a time: keeping in touch, a dinner tonight, a present in time, starting from your contacts.';
+---
+<Base title="Learn: OpenTodo People in real life" description={description}>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>People, in real life.</h1>
+    </div>
+  </div>
+  <div class="wrap learn-list">
+    <ul class="learn-cards">
+      {all.map((c) => {
+        const card = c.data.steps[c.data.card];
+        return (
+          <li class="learn-card">
+            <div class="learn-card-shot" style={`--focus: ${card.focus}%`}><Shot name={card.shot} alt="" widths={[640, 960, 1280, 1920]} sizes="(min-width: 700px) 1000px, 170vw" /></div>
+            <h2><a href={caseHref(c)}>{c.data.title}</a></h2>
+            <p>{c.data.summary}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>
