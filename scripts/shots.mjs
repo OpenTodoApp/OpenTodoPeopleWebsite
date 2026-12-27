@@ -11,6 +11,8 @@ const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: p
 for (const width of [390, 1280]) {
   for (const scheme of ['light', 'dark']) {
     const page = await browser.newPage({ viewport: { width, height: width < 500 ? 844 : 800 }, colorScheme: scheme, deviceScaleFactor: 1 });
+    // A picture is not a visit.
+    await page.route('https://analytics.pixari.dev/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     for (const [name, path] of Object.entries(pages).filter(([n]) => !only.length || only.includes(n))) {
       await page.goto(base + path, { waitUntil: 'networkidle' });
       await page.emulateMedia({ reducedMotion: 'reduce' });

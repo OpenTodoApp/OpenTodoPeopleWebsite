@@ -13,7 +13,7 @@ export const en = {
     supportPeople: 'Support People', contact: 'Contact', source: 'Source code', changelog: 'Changelog', plan: 'Plan', security: 'Security',
     coffee: 'Buy me a coffee', sponsor: 'Sponsor', sponsorOn: 'Sponsor on GitHub', merch: 'Merch',
     contributors: '© {year} the OpenTodo contributors', appLicence: 'App AGPL-3.0', siteLicence: 'Site MIT', siteSource: 'Site source', privacy: 'Privacy',
-    counted: 'No cookies, and nobody counts your visit.',
+    counted: 'Visits counted with self-hosted Umami, no cookies.',
   },
   home: {
     title: 'OpenTodo People: the people who matter, remembered',
@@ -123,7 +123,7 @@ export const en = {
     sections: [
       ['The people you write about', 'You decide what to write about others, on your own server, for yourself. In the European Union, notes kept for purely personal use are outside the GDPR; if you use People for your work, you are responsible for that data as with any address book.'],
       ['The public demo', 'The demo at <a href="{demo}">demo-people.open-todo.app</a> gives each visitor a private, short-lived copy with made-up people. It needs no sign-up, and copies are deleted after a day. Please don\'t write about anyone real there.'],
-      ['This website', 'people.open-todo.app sets no cookies, loads no script from anywhere else and does not count its visitors. Cloudflare may carry its traffic and the demo\'s and, to do so, sees each visitor\'s IP address.'],
+      ['This website', 'people.open-todo.app counts page views with a self-hosted instance of Umami, and how often visitors open a demo, another OpenTodo website, GitHub or Buy Me a Coffee, or copy a command (never what they copy). It sets no cookies and stores no personal data or IP addresses, and the counts are kept only on the developer\'s own server. The app you run and its demo count nothing. Cloudflare may carry the traffic of this site, the demo and that server and, to do so, sees each visitor\'s IP address. The site loads no other third-party scripts.'],
       ['Changes and contact', 'When this policy changes, the date above changes with it, and the history is public in <a href="{siteRepo}">the website\'s repository</a>. For questions, open an issue on <a href="{repo}/issues/new">the app\'s issue tracker</a>.'],
     ] as [string, string][],
   },

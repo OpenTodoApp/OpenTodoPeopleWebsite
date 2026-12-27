@@ -19,6 +19,8 @@ export const SITE = {
   discord: 'https://discord.gg/mmSsuCRduD',
   x: 'https://x.com/opentodoapp',
   openTodoSupport: 'https://open-todo.app/support/',
+  /** Self-hosted Umami (no cookies), as OpenTodo's website: this website only; the app never loads analytics. */
+  analytics: { src: 'https://analytics.pixari.dev/script.js', websiteId: '2d136e72-41a7-4c2d-95a9-038679fe3747' },
 };
 
 /** The OpenTodo ecosystem: one look, one way to run, one set of promises. People is one of four. */

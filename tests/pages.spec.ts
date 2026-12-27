@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+// The analytics script is answered here: a check is not a visit, and needs no network.
+test.beforeEach(({ context }) => context.route('https://analytics.pixari.dev/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' })));
+
 // Every page, at 360 and 1280 px, in light and dark: no serious or critical axe violation (WCAG 2.2 AA),
 // no horizontal scroll, no error in the console (which includes anything the CSP refuses).
 const pages = ['/', '/run/', '/run/install/', '/agents/', '/features/', '/learn/', '/learn/keep-in-touch/', '/learn/dinner-tonight/', '/learn/a-present-in-time/', '/learn/from-your-contacts/', '/learn/a-few-days-in-lisbon/', '/learn/the-one-who-plays-the-sax/', '/learn/tell-your-assistant/', '/docs/', '/docs/agents-without-a-key/', '/docs/claude/', '/docs/guide/', '/docs/guide/orbit/', '/docs/api/', '/docs/api/people/', '/support/', '/contact/', '/privacy/', '/404.html', '/it/', '/it/features/', '/it/run/', '/it/support/', '/it/contact/', '/it/privacy/', '/it/docs/guide/', '/it/docs/guide/capture/'];
@@ -64,10 +67,39 @@ test('from a page to its Italian version and back, and pages in English only say
   await expect(page.getByRole('link', { name: 'Italiano' })).toHaveAttribute('href', '/it/');
 });
 
-test('nothing is loaded from elsewhere, and no cookie is set', async ({ page, context }) => {
+test('nothing is loaded from elsewhere but the script that counts, and no cookie is set', async ({ page, context }) => {
   const elsewhere: string[] = [];
   page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1:')) elsewhere.push(r.url()); });
   for (const path of ['/', '/features/', '/learn/keep-in-touch/', '/support/']) await page.goto(path, { waitUntil: 'networkidle' });
-  expect(elsewhere.filter((u) => !u.startsWith('data:'))).toEqual([]);
+  expect([...new Set(elsewhere.filter((u) => !u.startsWith('data:')))]).toEqual(['https://analytics.pixari.dev/script.js']);
   expect(await context.cookies()).toEqual([]);
+});
+
+test('the common events are counted, never what is copied', async ({ page }) => {
+  // Links are not followed: a demo or another website is not opened by a check.
+  await page.addInitScript(() => {
+    const w = window as unknown as { sent: unknown[]; umami: unknown };
+    w.sent = [];
+    w.umami = { track: (...event: unknown[]) => w.sent.push(event) };
+    document.addEventListener('click', (e) => e.preventDefault());
+  });
+  await page.goto('/run/');
+  for (const href of ['https://demo-people.open-todo.app', 'https://open-todo.app/', 'https://buymeacoffee.com/pixari', 'https://github.com/OpenTodoApp/OpenTodo', '/privacy/']) {
+    await page.evaluate((to) => {
+      const a = Object.assign(document.createElement('a'), { href: to });
+      document.body.append(a);
+      a.click();
+    }, href);
+  }
+  await page.evaluate(() => {
+    getSelection()!.selectAllChildren(document.querySelector('pre')!);
+    document.dispatchEvent(new ClipboardEvent('copy'));
+  });
+  expect(await page.evaluate(() => (window as unknown as { sent: unknown[] }).sent)).toEqual([
+    ['cta-demo', { app: 'people' }],
+    ['app-switch', { to: 'opentodo' }],
+    ['cta-coffee', {}],
+    ['cta-github', { path: '/OpenTodoApp/OpenTodo' }],
+    ['install-copy', {}],
+  ]);
 });

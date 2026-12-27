@@ -86,12 +86,16 @@ The home, Features, Run it, Support, Contact, Privacy and the guide SHALL exist 
 - **WHEN** a visitor on `/docs/guide/orbit/` chooses Italiano
 - **THEN** `/it/docs/guide/orbit/` opens, and English leads back
 
-### Requirement: Nobody is watched
-The site SHALL set no cookie, load nothing from another origin and count no visits. Its Content-Security-Policy SHALL allow scripts from itself only.
+### Requirement: Visits are counted without watching anyone
+The site SHALL set no cookie and load nothing from another origin except the self-hosted Umami at analytics.pixari.dev (fragments not sent), which its Content-Security-Policy SHALL name alone beside the site itself. Besides page views it SHALL count only these events, named as on OpenTodo's website: `cta-demo` (which app), `app-switch` (to which app's website), `cta-github` (the path), `cta-coffee`, and `install-copy` when text in a command block is copied. No event SHALL hold what a visitor types or copies. The privacy page and the footer SHALL say what is counted. The app and its demo SHALL NOT load it.
 
 #### Scenario: A visit
 - **WHEN** a visitor opens any page
-- **THEN** every request goes to people.open-todo.app and no cookie is set
+- **THEN** requests go only to people.open-todo.app and the self-hosted Umami, and no cookie is set
+
+#### Scenario: From one app to another
+- **WHEN** a visitor follows a link to the website of another app of the ecosystem
+- **THEN** `app-switch` is counted with that app, and the link opens as it would without the analytics
 
 ### Requirement: Readable by everyone
 Every page SHALL meet WCAG 2.2 AA in light and dark from 360 px, and read without JavaScript.

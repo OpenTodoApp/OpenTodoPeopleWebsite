@@ -15,7 +15,7 @@ context: |
     Screenshots are taken from the real app (scripts/app-shots.mjs) with made-up people,
     never drawn.
   - Fast, private, accessible: static output, pages readable without JavaScript, no
-    third-party scripts, analytics or cookies, WCAG 2.2 AA in light and dark from 360 px wide.
+    third-party scripts except the self-hosted analytics (Umami, no cookies), WCAG 2.2 AA in light and dark from 360 px wide.
 
 rules:
   specs:

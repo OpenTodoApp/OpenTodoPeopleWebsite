@@ -12,7 +12,7 @@ export const it: Words = {
     supportPeople: 'Sostieni People', contact: 'Contatti', source: 'Codice sorgente', changelog: 'Novità', plan: 'Piano', security: 'Sicurezza',
     coffee: 'Offrimi un caffè', sponsor: 'Sponsor', sponsorOn: 'Sponsor su GitHub', merch: 'Merch',
     contributors: '© {year} chi contribuisce a OpenTodo', appLicence: 'App AGPL-3.0', siteLicence: 'Sito MIT', siteSource: 'Codice del sito', privacy: 'Privacy',
-    counted: 'Niente cookie, e nessuno conta la tua visita.',
+    counted: 'Visite contate con Umami sul nostro server, senza cookie.',
   },
   home: {
     title: 'OpenTodo People: le persone che contano, ricordate',
@@ -118,7 +118,7 @@ export const it: Words = {
     sections: [
       ['Le persone di cui scrivi', 'Decidi tu che cosa scrivere degli altri, sul tuo server, per te. Nell’Unione europea le note a uso solo personale sono fuori dal GDPR; se usi People per lavoro, sei responsabile di quei dati come di qualsiasi rubrica.'],
       ['La demo pubblica', 'La demo su <a href="{demo}">demo-people.open-todo.app</a> dà a ogni visita una copia privata e temporanea con persone inventate. Non richiede registrazione, e le copie vengono cancellate dopo un giorno. Non scriverci di nessuno di vero.'],
-      ['Questo sito', 'people.open-todo.app non usa cookie, non carica script da altrove e non conta chi lo visita. Il suo traffico e quello della demo possono passare da Cloudflare, che per portarlo vede l’indirizzo IP di chi visita.'],
+      ['Questo sito', 'people.open-todo.app conta le pagine viste con un Umami sul server di chi lo sviluppa, e quante volte chi visita apre una demo, un altro sito di OpenTodo, GitHub o Buy Me a Coffee, o copia un comando (mai che cosa copia). Non usa cookie e non conserva dati personali né indirizzi IP, e i conteggi restano solo su quel server. L’app che usi tu e la sua demo non contano niente. Il traffico di questo sito, della demo e di quel server può passare da Cloudflare, che per portarlo vede l’indirizzo IP di chi visita. Il sito non carica altri script di terzi.'],
       ['Modifiche e contatti', 'Quando questa informativa cambia, cambia anche la data qui sopra, e la cronologia è pubblica nel <a href="{siteRepo}">repository del sito</a>. Per domande, apri una segnalazione nel <a href="{repo}/issues/new">repository dell’app</a>.'],
     ],
   },
