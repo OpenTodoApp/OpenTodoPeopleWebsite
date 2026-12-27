@@ -1,6 +1,6 @@
 ---
 title: "Sul telefono"
-order: 24
+order: 25
 ---
 
 People è fatto prima di tutto per il telefono. Non c’è niente da scaricare da un negozio: aggiungilo alla schermata Home e si apre come un’app.

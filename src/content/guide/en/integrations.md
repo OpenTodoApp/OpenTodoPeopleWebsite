@@ -1,6 +1,6 @@
 ---
 title: "Integrations"
-order: 19
+order: 20
 ---
 
 What People works with, and how. Everything here is optional, and nothing is reached until you connect it.

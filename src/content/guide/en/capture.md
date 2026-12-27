@@ -24,6 +24,10 @@ What was understood is shown while you write. Each thing can be corrected there:
 
 This works on your server with plain rules, in English and Italian. No AI is needed. If you set one up, the wand beside the field reads a long or tangled text again with it: see [the AI](/docs/guide/ai/).
 
+## Without a network
+
+Write all the same: the sentence waits on your device, under the field on Today, and is kept when the server answers again, with the day you wrote it. If it does not say whom it is about, Today asks you.
+
 ## From other apps
 
 On a phone with People on the home screen, share a text or a link from any app to People, and it opens here.

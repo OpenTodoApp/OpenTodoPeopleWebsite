@@ -1,6 +1,6 @@
 ---
 title: "Con OpenTodo"
-order: 15
+order: 16
 ---
 
 [OpenTodo](https://open-todo.app) tiene quello che fai; People chi conosci. Collegati, nessuno copia l’altro: una promessa è un’attività lì e una promessa qui, e si fa una volta sola.

@@ -1,6 +1,6 @@
 ---
 title: "Il tuo account"
-order: 25
+order: 26
 ---
 
 People è di una persona sola: tu. In **Impostazioni › Account** cambi il nome, l’immagine, l’indirizzo email e la password con cui entri.

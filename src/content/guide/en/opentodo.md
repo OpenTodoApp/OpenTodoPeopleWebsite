@@ -1,6 +1,6 @@
 ---
 title: "With OpenTodo"
-order: 15
+order: 16
 ---
 
 [OpenTodo](https://open-todo.app) holds what you do; People holds who you know. Connected, neither copies the other: a promise is a task there and a promise here, and it is done once.

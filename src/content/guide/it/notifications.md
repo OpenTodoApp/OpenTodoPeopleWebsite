@@ -1,6 +1,6 @@
 ---
 title: "Notifiche"
-order: 14
+order: 15
 ---
 
 Al massimo una al giorno, all’ora che scegli, e nessuna quando la giornata non ha niente da dire. Una parola prima di vedere qualcuno, solo se la chiedi.

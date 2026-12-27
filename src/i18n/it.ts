@@ -27,7 +27,7 @@ export const it: Words = {
       today: { title: 'Pochi saluti al giorno.', text: 'Chi non senti da un po’, al ritmo che hai scelto. Nessun punteggio, e niente è mai in ritardo.', alt: 'Oggi sul telefono: vi siete visti con Nina, e due persone a cui farsi sentire' },
     },
     yours: 'Parla di loro, quindi resta tuo.',
-    promises: { server: 'Sul tuo server, un container', telemetry: 'Nessuna telemetria, nessun tracciamento', ai: 'La tua AI, o nessuna', out: 'Tutto esce quando vuoi: vCard, CSV, JSON', source: 'Open source, AGPL-3.0' },
+    promises: { server: 'Sul tuo server, un container', telemetry: 'Nessuna telemetria, nessun tracciamento', ai: 'La tua AI, o nessuna', out: 'Tutto esce quando vuoi: vCard, CSV, JSON, foto', source: 'Open source, AGPL-3.0' },
     end: 'Chi ti farebbe piacere sentire?', every: 'Tutte le funzioni',
   },
   features: {

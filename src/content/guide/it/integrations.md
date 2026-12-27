@@ -1,6 +1,6 @@
 ---
 title: "Integrazioni"
-order: 19
+order: 20
 ---
 
 Con che cosa lavora People, e come. Qui tutto è facoltativo, e niente viene raggiunto finché non lo colleghi.

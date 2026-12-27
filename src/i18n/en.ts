@@ -28,7 +28,7 @@ export const en = {
       today: { title: 'A few hellos a day.', text: 'Whom you have not heard from for a while, at the rhythm you chose. No scores, and nothing is ever overdue.', alt: 'Today on a phone: did you meet Nina, and two people to say hello to' },
     },
     yours: 'About them, so only yours.',
-    promises: { server: 'On your server, one container', telemetry: 'No telemetry, no tracking', ai: 'Your AI, or none at all', out: 'Everything goes out: vCard, CSV, JSON', source: 'Open source, AGPL-3.0' },
+    promises: { server: 'On your server, one container', telemetry: 'No telemetry, no tracking', ai: 'Your AI, or none at all', out: 'Everything goes out: vCard, CSV, JSON, photos', source: 'Open source, AGPL-3.0' },
     end: 'Who would you like to hear from?', every: 'Every feature',
   },
   features: {

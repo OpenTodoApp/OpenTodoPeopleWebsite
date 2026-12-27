@@ -1,6 +1,6 @@
 ---
 title: "App collegate"
-order: 21
+order: 22
 ---
 
 Fai usare People a un assistente, a un terminale o a uno script. Ognuno ha un token suo, che puoi togliere quando vuoi in **Impostazioni › App collegate**.

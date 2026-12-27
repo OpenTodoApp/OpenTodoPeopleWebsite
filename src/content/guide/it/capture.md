@@ -24,6 +24,10 @@ Quello che ha capito si vede mentre scrivi. Ogni cosa si può correggere lì: un
 
 Lo fa il tuo server con regole semplici, in italiano e in inglese. Non serve un’AI. Se ne hai configurata una, la bacchetta accanto al campo rilegge con lei un testo lungo o ingarbugliato: vedi [l’AI](/it/docs/guide/ai/).
 
+## Senza rete
+
+Scrivi lo stesso: la frase aspetta sul tuo dispositivo, sotto il campo di Oggi, ed è conservata quando il server risponde di nuovo, con il giorno in cui l’hai scritta. Se non si capisce di chi parla, te lo chiede Oggi.
+
 ## Da altre app
 
 Su un telefono con People nella schermata Home, condividi un testo o un link da qualsiasi app verso People, e si apre qui.

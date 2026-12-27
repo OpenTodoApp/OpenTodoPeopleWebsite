@@ -31,11 +31,15 @@ const W = {
     dinner: 'Dinner with Nina yesterday, I’ll send her the recipe by Friday. Next time ask about the exam',
     did: 'I did',
     plan: 'Plan to meet',
+    life: 'Their life',
+    years: 'In other years',
   },
   it: {
     dinner: 'Cena con Nina ieri, le mando la ricetta entro venerdì. La prossima volta chiedi dell’esame',
     did: 'Fatto',
     plan: 'Organizza un incontro',
+    life: 'La sua vita',
+    years: 'In altri anni',
   },
 }[lang];
 const PHONE = { width: 390, height: 780 };
@@ -44,6 +48,8 @@ const field = (page) => page.locator('main textarea').first();
 const down = (y) => (page) => page.evaluate((to) => window.scrollTo(0, to), y);
 /** The same on a computer, where the page scrolls inside the window. */
 const along = (y) => (page) => page.locator('main').evaluate((m, to) => { (m.closest('[class*=overflow]') ?? m).scrollTop = to; m.scrollTop = to; }, y);
+/** A part of the page by its title, with a little of what is over it. */
+const to = (page, title) => page.locator('main').getByRole('heading', { name: title, exact: true }).evaluate((h) => { h.style.scrollMarginTop = '90px'; h.scrollIntoView(); });
 const plan = async (page) => { await page.locator('main button[aria-haspopup=menu]').last().click(); await page.getByRole('menuitem', { name: W.plan }).click(); await page.waitForTimeout(500); };
 /** [name, size, address, what to do there, the server]. */
 const SCENES = [
@@ -62,7 +68,7 @@ const SCENES = [
   ['phone-promises', PHONE, '/promises'],
   ['phone-circles', PHONE, '/circles'],
   ['wide-search', WIDE, '/search?q=lisbon'],
-  ['phone-search', PHONE, '/search?q=circle%3Afriends'],
+  ['phone-search', PHONE, lang === 'it' ? '/search?q=circle%3Aamici' : '/search?q=circle%3Afriends'],
   ['phone-tidy', PHONE, '/tidy'],
   ['wide-tidy', WIDE, '/tidy'],
   ['phone-capture', PHONE, '/', async (page) => { await field(page).fill(W.dinner); await page.waitForTimeout(1200); }],
@@ -70,6 +76,12 @@ const SCENES = [
   ['phone-coming', PHONE, '/', down(720)],
   ['phone-story', PHONE, '/people/1', down(760)],
   ['wide-story', WIDE, '/people/1', along(460)],
+  ['wide-diary', WIDE, '/diary'],
+  ['wide-album', WIDE, '/diary?only=photos'],
+  ['phone-life', PHONE, '/people/1', (page) => to(page, W.life)],
+  ['phone-memories', PHONE, '/', (page) => to(page, W.years)],
+  ['wide-memories', WIDE, '/', (page) => to(page, W.years)],
+  ['phone-close', PHONE, '/close'],
   ['phone-data', PHONE, '/settings/data'],
   ['phone-themes', PHONE, '/settings/appearance'],
   ['phone-page', PHONE, '/settings/page', undefined, 'own'],
@@ -124,7 +136,7 @@ try {
     const inside = {};
     for (const url of [DEMO, OWN]) {
       const ctx = await browser.newContext({ baseURL: url, extraHTTPHeaders: { Origin: url } });
-      const r = await (url === OWN ? ctx.request.post('/api/v1/signin', { data: { email: OWNER.email, password: OWNER.password } }) : ctx.request.post('/api/v1/demo'));
+      const r = await (url === OWN ? ctx.request.post('/api/v1/signin', { data: { email: OWNER.email, password: OWNER.password } }) : ctx.request.post(`/api/v1/demo?lang=${lang}`));
       if (!r.ok()) throw new Error(`${url}: ${r.status()}`);
       inside[url] = await ctx.storageState();
       await ctx.close();

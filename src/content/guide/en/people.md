@@ -16,7 +16,8 @@ Find by name, place, work or interest. The filters show the starred, those to sa
 - **To talk about**: what you want to ask or tell them.
 - **Waiting on them** and **Yours to do**: the [promises](/docs/guide/promises/) of both, and the tasks of your OpenTodo about them. **When you talk** opens the three on [a page of their own](/docs/guide/matters/).
 - **To remember**: food, children, allergies, the name of the dog.
-- **Moments**: when you were in touch, and what of.
+- **Moments**: when you were in touch, and what of, with photos if you like.
+- **Their life**: what changed for them, also years ago. See [diary](/docs/guide/diary/).
 - **Dates**, **Ties** and **Gift ideas**, and the [details of your own](/docs/guide/customise/).
 
 A tie says who someone is to someone else, and is written on both pages: Anna is Luca’s sister, Tom introduced you to Priya. When one follows from others, such as the brother of a sister, it is proposed under them: **Add** keeps it.

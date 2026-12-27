@@ -1,6 +1,6 @@
 ---
 title: "L’AI"
-order: 20
+order: 21
 ---
 
 People funziona per intero senza. Con un’AI scelta da te può leggere, rispondere e abbozzare, quando lo chiedi.

@@ -1,6 +1,6 @@
 ---
 title: "Notifications"
-order: 14
+order: 15
 ---
 
 One a day at most, at the time you choose, and none on a day that has nothing to say. A word before you meet someone, only if you ask for it.

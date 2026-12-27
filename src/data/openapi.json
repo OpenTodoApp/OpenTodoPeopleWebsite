@@ -2557,6 +2557,9 @@
                   "ai": {
                     "type": "boolean"
                   },
+                  "day": {
+                    "type": "string"
+                  },
                   "lang": {
                     "type": "string"
                   },
@@ -2646,7 +2649,7 @@
                 }
               }
             },
-            "description": "Bad Request: `capture`"
+            "description": "Bad Request: `capture`, `day`"
           },
           "401": {
             "content": {
@@ -2659,7 +2662,7 @@
             "description": "Unauthorized: `signed_out`"
           }
         },
-        "summary": "Reads a sentence into items (a moment, a promise, something to remember, to talk about, a gift, a birthday) with the people it names, and keeps nothing. `with` are the people it is about when it names nobody; `ai` has the owner's model read it.",
+        "summary": "Reads a sentence into items (a moment, a promise, something to remember, to talk about, a gift, a birthday) with the people it names, and keeps nothing. `with` are the people it is about when it names nobody; `ai` has the owner's model read it; `day` is when it was written, if not today.",
         "tags": [
           "Capture"
         ]
@@ -2713,6 +2716,9 @@
                       "type": "object"
                     },
                     "type": "array"
+                  },
+                  "once": {
+                    "type": "string"
                   }
                 },
                 "type": "object"
@@ -2758,7 +2764,7 @@
                 }
               }
             },
-            "description": "Bad Request: `captured`, `invalid`, `unclear`"
+            "description": "Bad Request: `captured`, `invalid`"
           },
           "401": {
             "content": {
@@ -2781,7 +2787,7 @@
             "description": "Forbidden: `read_only`"
           }
         },
-        "summary": "Saves items as `capture` gave them, changed or not: all of them or none.",
+        "summary": "Saves items as `capture` gave them, changed or not: all of them or none. Sent again with the same `once`, they are saved once.",
         "tags": [
           "Capture"
         ]
@@ -2836,6 +2842,15 @@
                     "language": {
                       "type": "string"
                     },
+                    "life": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "memories": {
+                      "type": "boolean"
+                    },
                     "moments": {
                       "items": {
                         "type": "string"
@@ -2884,6 +2899,8 @@
                     "hues",
                     "kinds",
                     "language",
+                    "life",
+                    "memories",
                     "moments",
                     "page",
                     "sections",
@@ -2939,6 +2956,9 @@
                       "type": "object"
                     },
                     "type": "array"
+                  },
+                  "memories": {
+                    "type": "boolean"
                   },
                   "page": {
                     "items": {
@@ -3001,6 +3021,15 @@
                     "language": {
                       "type": "string"
                     },
+                    "life": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "memories": {
+                      "type": "boolean"
+                    },
                     "moments": {
                       "items": {
                         "type": "string"
@@ -3049,6 +3078,8 @@
                     "hues",
                     "kinds",
                     "language",
+                    "life",
+                    "memories",
                     "moments",
                     "page",
                     "sections",
@@ -4675,7 +4706,10 @@
             "in": "query",
             "name": "only",
             "schema": {
-              "type": "string"
+              "type": [
+                "integer",
+                "string"
+              ]
             }
           },
           {
@@ -5694,6 +5728,106 @@
         ]
       }
     },
+    "/api/v1/memories": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getMemories",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "day": {
+                      "type": "string"
+                    },
+                    "moments": {
+                      "items": {
+                        "properties": {
+                          "day": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "integer"
+                          },
+                          "kind": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "with": {
+                            "items": {
+                              "properties": {
+                                "hue": {
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "hue",
+                                "id",
+                                "name"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "id",
+                          "kind",
+                          "text",
+                          "with"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "day",
+                    "moments"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `invalid`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "Moments of around a day, today by itself, in other years. A loss, and who died, was archived or put aside for good, are left out.",
+        "tags": [
+          "Moments"
+        ]
+      }
+    },
     "/api/v1/moments": {
       "get": {
         "description": "Signed in, with a session or a token.",
@@ -5715,6 +5849,13 @@
           },
           {
             "in": "query",
+            "name": "life",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "type": "integer"
@@ -5723,6 +5864,13 @@
           {
             "in": "query",
             "name": "person",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "photos",
             "schema": {
               "type": "integer"
             }
@@ -5741,6 +5889,9 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "first": {
+                      "type": "string"
+                    },
                     "moments": {
                       "items": {
                         "properties": {
@@ -5752,6 +5903,39 @@
                           },
                           "kind": {
                             "type": "string"
+                          },
+                          "life": {
+                            "type": "boolean"
+                          },
+                          "photos": {
+                            "items": {
+                              "properties": {
+                                "height": {
+                                  "type": "integer"
+                                },
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "photo": {
+                                  "type": "string"
+                                },
+                                "small": {
+                                  "type": "string"
+                                },
+                                "width": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "height",
+                                "id",
+                                "photo",
+                                "small",
+                                "width"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
                           },
                           "place": {
                             "type": "string"
@@ -5797,6 +5981,7 @@
                     }
                   },
                   "required": [
+                    "first",
                     "moments",
                     "next"
                   ],
@@ -5805,6 +5990,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `invalid`"
           },
           "401": {
             "content": {
@@ -5817,7 +6012,7 @@
             "description": "Unauthorized: `signed_out`"
           }
         },
-        "summary": "Moments, newest first: with everyone or one `person`, between two days. `next` is the `before` of the next page.",
+        "summary": "Moments, newest first: with everyone or one `person`, between two days. With `life`, only what changed in people's lives, or with `life=0` only the times they were in touch; with `photos`, only those with photos. `first` is the day of the first there is. `next` is the `before` of the next page.",
         "tags": [
           "Moments"
         ]
@@ -5918,6 +6113,66 @@
         ]
       }
     },
+    "/api/v1/moments/photos/{id}": {
+      "delete": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "deleteMomentsPhotosId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "change": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "change"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "Takes a photo from its moment.",
+        "tags": [
+          "Moments"
+        ]
+      }
+    },
     "/api/v1/moments/{id}": {
       "delete": {
         "description": "Signed in, with a session or a token.",
@@ -5997,6 +6252,36 @@
                         "kind": {
                           "type": "string"
                         },
+                        "photos": {
+                          "items": {
+                            "properties": {
+                              "height": {
+                                "type": "integer"
+                              },
+                              "id": {
+                                "type": "integer"
+                              },
+                              "photo": {
+                                "type": "string"
+                              },
+                              "small": {
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "height",
+                              "id",
+                              "photo",
+                              "small",
+                              "width"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "place": {
                           "type": "string"
                         },
@@ -6030,7 +6315,6 @@
                         "day",
                         "id",
                         "kind",
-                        "place",
                         "text",
                         "with"
                       ],
@@ -6109,6 +6393,16 @@
             },
             "description": "OK"
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `invalid`"
+          },
           "401": {
             "content": {
               "application/json": {
@@ -6121,6 +6415,90 @@
           }
         },
         "summary": "Changes what is given.",
+        "tags": [
+          "Moments"
+        ]
+      }
+    },
+    "/api/v1/moments/{id}/photos": {
+      "post": {
+        "description": "Signed in, with a session or a token. Closed on the public demo.",
+        "operationId": "postMomentsIdPhotos",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "change": {
+                      "type": "integer"
+                    },
+                    "id": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "change",
+                    "id"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `photo`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "Adds a photo to a moment, from a JPEG, PNG, GIF or WebP. A copy is kept, at most 1600 pixels long, without where and when it was taken.",
         "tags": [
           "Moments"
         ]
@@ -7504,6 +7882,9 @@
                           "nickname": {
                             "type": "string"
                           },
+                          "photo": {
+                            "type": "string"
+                          },
                           "place": {
                             "type": "string"
                           },
@@ -7514,7 +7895,10 @@
                             "type": "string"
                           },
                           "rhythm": {
-                            "type": "null"
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
                           },
                           "role": {
                             "type": "string"
@@ -7615,6 +7999,9 @@
                   "private": {
                     "type": "boolean"
                   },
+                  "rhythm": {
+                    "type": "integer"
+                  },
                   "starred": {
                     "type": "boolean"
                   },
@@ -7679,8 +8066,14 @@
                           "place": {
                             "type": "string"
                           },
+                          "private": {
+                            "type": "boolean"
+                          },
                           "rhythm": {
-                            "type": "null"
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
                           },
                           "updated": {
                             "format": "date-time",
@@ -7795,7 +8188,10 @@
                           "type": "boolean"
                         },
                         "rhythm": {
-                          "type": "null"
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
                         },
                         "starred": {
                           "type": "boolean"
@@ -7890,6 +8286,148 @@
           }
         },
         "summary": "Adds someone. `alike` lists people already there with the same name.",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/people/loose": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getPeopleLoose",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "all": {
+                      "type": "integer"
+                    },
+                    "people": {
+                      "items": {
+                        "properties": {
+                          "circles": {
+                            "items": {},
+                            "type": "array"
+                          },
+                          "created": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "every": {
+                            "type": "integer"
+                          },
+                          "hue": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "integer"
+                          },
+                          "interests": {
+                            "items": {},
+                            "type": "array"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "next": {
+                            "properties": {
+                              "day": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "integer"
+                              },
+                              "source": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "with": {
+                                "items": {
+                                  "properties": {
+                                    "hue": {
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "hue",
+                                    "id",
+                                    "name"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "day",
+                              "id",
+                              "source",
+                              "title",
+                              "with"
+                            ],
+                            "type": "object"
+                          },
+                          "rhythm": {
+                            "type": "null"
+                          },
+                          "times": {
+                            "type": "integer"
+                          },
+                          "updated": {
+                            "format": "date-time",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "circles",
+                          "created",
+                          "every",
+                          "hue",
+                          "id",
+                          "interests",
+                          "name",
+                          "next",
+                          "rhythm",
+                          "times",
+                          "updated"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "all",
+                    "people"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "Who is in no circle and has no rhythm, whom the owner meets or knows most about first, with an appointment around these days. `all` is how many there are.",
         "tags": [
           "People"
         ]
@@ -8048,6 +8586,64 @@
                       "items": {},
                       "type": "array"
                     },
+                    "life": {
+                      "items": {
+                        "properties": {
+                          "day": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "integer"
+                          },
+                          "kind": {
+                            "type": "string"
+                          },
+                          "life": {
+                            "type": "boolean"
+                          },
+                          "origin": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "with": {
+                            "items": {
+                              "properties": {
+                                "hue": {
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "photo": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "hue",
+                                "id",
+                                "name"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "id",
+                          "kind",
+                          "life",
+                          "with"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "maybe": {
                       "items": {},
                       "type": "array"
@@ -8063,6 +8659,39 @@
                           },
                           "kind": {
                             "type": "string"
+                          },
+                          "origin": {
+                            "type": "string"
+                          },
+                          "photos": {
+                            "items": {
+                              "properties": {
+                                "height": {
+                                  "type": "integer"
+                                },
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "photo": {
+                                  "type": "string"
+                                },
+                                "small": {
+                                  "type": "string"
+                                },
+                                "width": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "height",
+                                "id",
+                                "photo",
+                                "small",
+                                "width"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
                           },
                           "place": {
                             "type": "string"
@@ -8080,6 +8709,9 @@
                                   "type": "integer"
                                 },
                                 "name": {
+                                  "type": "string"
+                                },
+                                "photo": {
                                   "type": "string"
                                 }
                               },
@@ -8203,11 +8835,20 @@
                           "items": {},
                           "type": "array"
                         },
+                        "photo": {
+                          "type": "string"
+                        },
                         "place": {
                           "type": "string"
                         },
+                        "private": {
+                          "type": "boolean"
+                        },
                         "rhythm": {
-                          "type": "null"
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
                         },
                         "starred": {
                           "type": "boolean"
@@ -8289,6 +8930,7 @@
                   },
                   "required": [
                     "appointments",
+                    "life",
                     "maybe",
                     "moments",
                     "months",
@@ -8345,6 +8987,9 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "diedOn": {
+                    "type": "string"
+                  },
                   "place": {
                     "type": "string"
                   }
@@ -8414,6 +9059,9 @@
                           },
                           "type": "array"
                         },
+                        "diedOn": {
+                          "type": "string"
+                        },
                         "every": {
                           "type": "integer"
                         },
@@ -8434,6 +9082,12 @@
                             "type": "string"
                           },
                           "type": "array"
+                        },
+                        "last": {
+                          "type": "string"
+                        },
+                        "lastKind": {
+                          "type": "string"
                         },
                         "name": {
                           "type": "string"
@@ -8486,7 +9140,6 @@
                         "interests",
                         "name",
                         "notes",
-                        "place",
                         "rhythm",
                         "ties",
                         "updated",
@@ -9458,6 +10111,16 @@
               }
             },
             "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
           }
         },
         "summary": "A photo.",
@@ -10570,6 +11233,154 @@
         ]
       }
     },
+    "/api/v1/strangers": {
+      "get": {
+        "description": "Signed in, with a session or a token. A person in the app, not a token.",
+        "operationId": "getStrangers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "strangers": {
+                      "items": {
+                        "properties": {
+                          "day": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "times": {
+                            "type": "integer"
+                          },
+                          "title": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "email",
+                          "name",
+                          "times",
+                          "title"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "strangers"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `humans_only`"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Guests of the owner's appointments who are not in People.",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/strangers/pass": {
+      "post": {
+        "description": "Signed in, with a session or a token. A person in the app, not a token.",
+        "operationId": "postStrangersPass",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `invalid`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `humans_only`"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Stops proposing one of them, by address.",
+        "tags": [
+          "People"
+        ]
+      }
+    },
     "/api/v1/tasks": {
       "get": {
         "description": "Signed in, with a session or a token.",
@@ -11678,6 +12489,88 @@
                       },
                       "type": "array"
                     },
+                    "memories": {
+                      "items": {
+                        "properties": {
+                          "day": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "integer"
+                          },
+                          "kind": {
+                            "type": "string"
+                          },
+                          "photos": {
+                            "items": {
+                              "properties": {
+                                "height": {
+                                  "type": "integer"
+                                },
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "photo": {
+                                  "type": "string"
+                                },
+                                "small": {
+                                  "type": "string"
+                                },
+                                "width": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "height",
+                                "id",
+                                "photo",
+                                "small",
+                                "width"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "place": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "with": {
+                            "items": {
+                              "properties": {
+                                "hue": {
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "hue",
+                                "id",
+                                "name"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "id",
+                          "kind",
+                          "text",
+                          "with"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "more": {
                       "type": "boolean"
                     },
@@ -11790,6 +12683,7 @@
                     "day",
                     "hellos",
                     "matters",
+                    "memories",
                     "more",
                     "promises",
                     "suggested"
@@ -12004,6 +12898,10 @@
                       "items": {},
                       "type": "array"
                     },
+                    "memories": {
+                      "items": {},
+                      "type": "array"
+                    },
                     "more": {
                       "type": "boolean"
                     },
@@ -12065,6 +12963,7 @@
                     "day",
                     "hellos",
                     "matters",
+                    "memories",
                     "more",
                     "promises",
                     "suggested"

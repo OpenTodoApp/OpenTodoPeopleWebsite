@@ -15,7 +15,7 @@ steps:
     text: "Who lives there, and also the moments and promises that name it."
     shot: wide-search
     focus: 62
-    alt: "A search for Lisbon, with two people, a promise and two moments"
+    alt: "A search for Lisbon, with two people, a promise and moments"
   - title: "See how to reach them."
     text: "Phone, email, Signal or the address: one touch from the page."
     shot: wide-person
