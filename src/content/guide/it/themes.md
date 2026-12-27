@@ -1,6 +1,6 @@
 ---
 title: "Temi"
-order: 21
+order: 23
 ---
 
 People può avere l’aspetto che preferisci: chiaro, scuro, o nei colori che hai già altrove, come Nord o Solarized. Sono i temi di [OpenTodo](/it/docs/guide/opentodo/), proprio gli stessi, così le tue app si assomigliano.

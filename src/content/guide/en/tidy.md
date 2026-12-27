@@ -1,6 +1,6 @@
 ---
 title: "Tidy and history"
-order: 10
+order: 11
 ---
 
 ## The same person twice

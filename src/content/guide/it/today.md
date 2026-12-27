@@ -22,6 +22,6 @@ La scelta si fa una volta al giorno e non cresce: chi non saluti oggi non si som
 
 ## Il resto della giornata
 
-- **Chi vedi oggi**: gli appuntamenti con chi conosci, e chi sono.
+- **Chi vedi oggi**: gli appuntamenti con chi conosci, e sotto ciascuno quello che è in sospeso. Toccalo per averlo davanti [quando vi parlate](/it/docs/guide/matters/).
 - **In arrivo**: compleanni, anniversari e altre date dei prossimi giorni.
 - **Promesse**: quello che hai detto che avresti fatto, per un giorno vicino.

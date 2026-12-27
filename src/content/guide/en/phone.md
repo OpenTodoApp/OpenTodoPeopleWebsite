@@ -1,6 +1,6 @@
 ---
 title: "On your phone"
-order: 22
+order: 24
 ---
 
 People is made for the phone first. There is nothing to download from a store: add it to the home screen and it opens as an app.

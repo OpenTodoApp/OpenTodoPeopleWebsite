@@ -1,6 +1,6 @@
 ---
 title: "Themes"
-order: 21
+order: 23
 ---
 
 People can look the way you like: light, dark, or in the colours you already have elsewhere, such as Nord or Solarized. They are the themes of [OpenTodo](/docs/guide/opentodo/), the very same, so your apps can look alike.

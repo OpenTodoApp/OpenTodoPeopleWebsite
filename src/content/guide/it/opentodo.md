@@ -1,6 +1,6 @@
 ---
 title: "Con OpenTodo"
-order: 14
+order: 15
 ---
 
 [OpenTodo](https://open-todo.app) tiene quello che fai; People chi conosci. Collegati, nessuno copia l’altro: una promessa è un’attività lì e una promessa qui, e si fa una volta sola.
@@ -22,6 +22,7 @@ Scegli quali di queste, e il progetto in cui vanno.
 
 ## Da OpenTodo a People
 
+- Le **attività aperte su qualcuno**, sulla sua pagina, accanto agli appuntamenti e [quando vi parlate](/it/docs/guide/matters/). Basta un’etichetta con il suo nome, o il nome nel titolo: non le serve un account.
 - Gli **appuntamenti** del calendario di OpenTodo, quando nominano qualcuno che conosci. Oggi li mostra con quello che c’è da ricordare, e dopo chiede se vi siete visti.
 - Le **attività completate** come «Chiamare Marta» sono proposte come momenti.
 

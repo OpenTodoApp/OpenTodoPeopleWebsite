@@ -1,13 +1,13 @@
 ---
 title: "Your data"
-order: 20
+order: 22
 ---
 
 In **Settings › Your data**. Everything here is yours, in formats other apps read.
 
 ## Bringing people in
 
-Choose a file or drop it on the page. You see how many people it holds before anything is written.
+Choose a file or drop it on the page. You see how many people it holds before anything is written, and **Choose whom** takes only some of them.
 
 - **Contacts (.vcf)**: from a phone, iCloud, Google or a mail app.
 - **A table (.csv)**: from Google, Outlook, LinkedIn, Dex, Clay, or a spreadsheet of yours. Say what each column is; the usual ones are recognised.

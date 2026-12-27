@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 8
 title: "Tell your assistant how it went"
 need: "I am walking home and I want to say it, not type it."
 summary: "Connect Claude or another assistant, and talk. It writes to your own server, and you see what it wrote."

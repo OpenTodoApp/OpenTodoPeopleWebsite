@@ -1,6 +1,6 @@
 ---
 title: "Your account"
-order: 23
+order: 25
 ---
 
 People belongs to one person: you. In **Settings › Account** you change your name, your picture, and the email address and password you sign in with.

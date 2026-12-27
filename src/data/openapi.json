@@ -1164,6 +1164,9 @@
                           "id": {
                             "type": "integer"
                           },
+                          "place": {
+                            "type": "string"
+                          },
                           "source": {
                             "type": "string"
                           },
@@ -1728,6 +1731,12 @@
                             "format": "date-time",
                             "type": "string"
                           },
+                          "choose": {
+                            "type": "boolean"
+                          },
+                          "chosen": {
+                            "type": "integer"
+                          },
                           "id": {
                             "type": "string"
                           },
@@ -1743,6 +1752,8 @@
                         },
                         "required": [
                           "checked",
+                          "choose",
+                          "chosen",
                           "id",
                           "login",
                           "name",
@@ -1787,6 +1798,9 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
+                  "choose": {
+                    "type": "boolean"
+                  },
                   "login": {
                     "type": "string"
                   },
@@ -1816,6 +1830,12 @@
                             "format": "date-time",
                             "type": "string"
                           },
+                          "choose": {
+                            "type": "boolean"
+                          },
+                          "chosen": {
+                            "type": "integer"
+                          },
                           "id": {
                             "type": "string"
                           },
@@ -1831,6 +1851,8 @@
                         },
                         "required": [
                           "checked",
+                          "choose",
+                          "chosen",
                           "id",
                           "login",
                           "name",
@@ -1942,6 +1964,243 @@
         ]
       }
     },
+    "/api/v1/books/{id}/cards": {
+      "get": {
+        "description": "Signed in, with a session or a token. A person in the app, not a token. Closed on the public demo.",
+        "operationId": "getBooksIdCards",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cards": {
+                      "items": {
+                        "properties": {
+                          "chosen": {
+                            "type": "boolean"
+                          },
+                          "detail": {
+                            "type": "string"
+                          },
+                          "here": {
+                            "type": "boolean"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "chosen",
+                          "detail",
+                          "here",
+                          "id",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "choose": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "cards",
+                    "choose"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`, `humans_only`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Who is in an address book, read there now and kept nowhere, to choose from.",
+        "tags": [
+          "Links"
+        ]
+      },
+      "put": {
+        "description": "Signed in, with a session or a token. A person in the app, not a token. Closed on the public demo.",
+        "operationId": "putBooksIdCards",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "all": {
+                    "type": "boolean"
+                  },
+                  "cards": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "books": {
+                      "items": {
+                        "properties": {
+                          "checked": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "choose": {
+                            "type": "boolean"
+                          },
+                          "chosen": {
+                            "type": "integer"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "login": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "checked",
+                          "choose",
+                          "chosen",
+                          "id",
+                          "login",
+                          "name",
+                          "url"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "books"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`, `humans_only`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Says who comes from an address book: `all`, or only `cards`, by their ids. Whoever is here already stays.",
+        "tags": [
+          "Links"
+        ]
+      }
+    },
     "/api/v1/calendars": {
       "get": {
         "description": "Signed in, with a session or a token.",
@@ -1962,6 +2221,9 @@
                           "id": {
                             "type": "string"
                           },
+                          "login": {
+                            "type": "string"
+                          },
                           "name": {
                             "type": "string"
                           },
@@ -1972,8 +2234,7 @@
                         "required": [
                           "checked",
                           "id",
-                          "name",
-                          "problem"
+                          "name"
                         ],
                         "type": "object"
                       },
@@ -2014,7 +2275,27 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
+                  "calendars": {
+                    "items": {
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "login": {
+                    "type": "string"
+                  },
                   "name": {
+                    "type": "string"
+                  },
+                  "password": {
                     "type": "string"
                   },
                   "url": {
@@ -2041,6 +2322,9 @@
                             "type": "string"
                           },
                           "id": {
+                            "type": "string"
+                          },
+                          "login": {
                             "type": "string"
                           },
                           "name": {
@@ -2102,7 +2386,109 @@
             "session": []
           }
         ],
-        "summary": "Reads a calendar at an iCalendar address.",
+        "summary": "Reads a calendar at an iCalendar address, or the `calendars` chosen of a CalDAV account.",
+        "tags": [
+          "Links"
+        ]
+      }
+    },
+    "/api/v1/calendars/find": {
+      "post": {
+        "description": "Signed in, with a session or a token. A person in the app, not a token. Closed on the public demo.",
+        "operationId": "postCalendarsFind",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "login": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "calendars": {
+                      "items": {
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "url"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "calendars"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `calendar`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`, `humans_only`"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "The calendars of a CalDAV account such as iCloud, Fastmail or Nextcloud, to choose from. Nothing is kept.",
         "tags": [
           "Links"
         ]
@@ -2316,6 +2702,10 @@
                         "text": {
                           "type": "string"
                         },
+                        "unsure": {
+                          "items": {},
+                          "type": "array"
+                        },
                         "who": {
                           "type": "string"
                         }
@@ -2368,7 +2758,7 @@
                 }
               }
             },
-            "description": "Bad Request: `captured`, `invalid`"
+            "description": "Bad Request: `captured`, `invalid`, `unclear`"
           },
           "401": {
             "content": {
@@ -2407,6 +2797,9 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "ahead": {
+                      "type": "integer"
+                    },
                     "before": {
                       "type": "integer"
                     },
@@ -2484,6 +2877,7 @@
                     }
                   },
                   "required": [
+                    "ahead",
                     "before",
                     "digest",
                     "hellos",
@@ -2529,6 +2923,9 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "ahead": {
+                    "type": "integer"
+                  },
                   "digest": {
                     "type": "string"
                   },
@@ -2565,6 +2962,9 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "ahead": {
+                      "type": "integer"
+                    },
                     "before": {
                       "type": "integer"
                     },
@@ -2642,6 +3042,7 @@
                     }
                   },
                   "required": [
+                    "ahead",
                     "before",
                     "digest",
                     "hellos",
@@ -4272,6 +4673,13 @@
           },
           {
             "in": "query",
+            "name": "only",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "preview",
             "schema": {
               "type": "integer"
@@ -4313,6 +4721,12 @@
                     },
                     "kind": {
                       "type": "string"
+                    },
+                    "names": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
                     },
                     "people": {
                       "type": "integer"
@@ -4443,6 +4857,385 @@
         "summary": "Reads calendars and address books now.",
         "tags": [
           "Links"
+        ]
+      }
+    },
+    "/api/v1/matters": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getMatters",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "person",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "people": {
+                      "items": {
+                        "properties": {
+                          "mine": {
+                            "items": {
+                              "properties": {
+                                "note": {
+                                  "properties": {
+                                    "created": {
+                                      "format": "date-time",
+                                      "type": "string"
+                                    },
+                                    "done": {
+                                      "type": "null"
+                                    },
+                                    "id": {
+                                      "type": "integer"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "person": {
+                                      "type": "integer"
+                                    },
+                                    "task": {
+                                      "type": "string"
+                                    },
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "who": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "created",
+                                    "done",
+                                    "id",
+                                    "kind",
+                                    "name",
+                                    "person",
+                                    "task",
+                                    "text",
+                                    "who"
+                                  ],
+                                  "type": "object"
+                                },
+                                "task": {
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "type": "string"
+                                    },
+                                    "with": {
+                                      "items": {
+                                        "properties": {
+                                          "hue": {
+                                            "type": "string"
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "hue",
+                                          "id",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "kind",
+                                    "title",
+                                    "url",
+                                    "with"
+                                  ],
+                                  "type": "object"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "person": {
+                            "properties": {
+                              "hue": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "hue",
+                              "id",
+                              "name"
+                            ],
+                            "type": "object"
+                          },
+                          "talk": {
+                            "items": {
+                              "properties": {
+                                "note": {
+                                  "properties": {
+                                    "created": {
+                                      "format": "date-time",
+                                      "type": "string"
+                                    },
+                                    "done": {
+                                      "type": "null"
+                                    },
+                                    "id": {
+                                      "type": "integer"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "person": {
+                                      "type": "integer"
+                                    },
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "who": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "created",
+                                    "done",
+                                    "id",
+                                    "kind",
+                                    "name",
+                                    "person",
+                                    "text",
+                                    "who"
+                                  ],
+                                  "type": "object"
+                                },
+                                "task": {
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "type": "string"
+                                    },
+                                    "with": {
+                                      "items": {
+                                        "properties": {
+                                          "hue": {
+                                            "type": "string"
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "hue",
+                                          "id",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "kind",
+                                    "title",
+                                    "url",
+                                    "with"
+                                  ],
+                                  "type": "object"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "waiting": {
+                            "items": {
+                              "properties": {
+                                "note": {
+                                  "properties": {
+                                    "created": {
+                                      "format": "date-time",
+                                      "type": "string"
+                                    },
+                                    "done": {
+                                      "type": "null"
+                                    },
+                                    "id": {
+                                      "type": "integer"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "person": {
+                                      "type": "integer"
+                                    },
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "who": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "created",
+                                    "done",
+                                    "id",
+                                    "kind",
+                                    "name",
+                                    "person",
+                                    "text",
+                                    "who"
+                                  ],
+                                  "type": "object"
+                                },
+                                "task": {
+                                  "properties": {
+                                    "day": {
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "type": "string"
+                                    },
+                                    "with": {
+                                      "items": {
+                                        "properties": {
+                                          "hue": {
+                                            "type": "string"
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "hue",
+                                          "id",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    }
+                                  },
+                                  "required": [
+                                    "day",
+                                    "id",
+                                    "kind",
+                                    "title",
+                                    "url",
+                                    "with"
+                                  ],
+                                  "type": "object"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "mine",
+                          "person",
+                          "talk",
+                          "waiting"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "people"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "What is open with one `person`, or with everyone who has something: what the owner waits for from them, what to talk about, and what the owner has to do.",
+        "tags": [
+          "Matters"
         ]
       }
     },
@@ -5977,6 +6770,9 @@
                     },
                     "choices": {
                       "properties": {
+                        "beside": {
+                          "type": "boolean"
+                        },
                         "calendar": {
                           "type": "boolean"
                         },
@@ -6002,11 +6798,18 @@
                         "promises": {
                           "type": "boolean"
                         },
+                        "talkLabel": {
+                          "type": "string"
+                        },
                         "tasks": {
                           "type": "boolean"
+                        },
+                        "waitingLabel": {
+                          "type": "string"
                         }
                       },
                       "required": [
+                        "beside",
                         "calendar",
                         "dates",
                         "datesAhead",
@@ -6015,7 +6818,9 @@
                         "project",
                         "projectName",
                         "promises",
-                        "tasks"
+                        "talkLabel",
+                        "tasks",
+                        "waitingLabel"
                       ],
                       "type": "object"
                     },
@@ -6088,6 +6893,9 @@
                     },
                     "choices": {
                       "properties": {
+                        "beside": {
+                          "type": "boolean"
+                        },
                         "calendar": {
                           "type": "boolean"
                         },
@@ -6113,11 +6921,18 @@
                         "promises": {
                           "type": "boolean"
                         },
+                        "talkLabel": {
+                          "type": "string"
+                        },
                         "tasks": {
                           "type": "boolean"
+                        },
+                        "waitingLabel": {
+                          "type": "string"
                         }
                       },
                       "required": [
+                        "beside",
                         "calendar",
                         "dates",
                         "datesAhead",
@@ -6126,7 +6941,9 @@
                         "project",
                         "projectName",
                         "promises",
-                        "tasks"
+                        "talkLabel",
+                        "tasks",
+                        "waitingLabel"
                       ],
                       "type": "object"
                     },
@@ -6235,6 +7052,9 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "beside": {
+                      "type": "boolean"
+                    },
                     "calendar": {
                       "type": "boolean"
                     },
@@ -6260,11 +7080,18 @@
                     "promises": {
                       "type": "boolean"
                     },
+                    "talkLabel": {
+                      "type": "string"
+                    },
                     "tasks": {
                       "type": "boolean"
+                    },
+                    "waitingLabel": {
+                      "type": "string"
                     }
                   },
                   "required": [
+                    "beside",
                     "calendar",
                     "dates",
                     "datesAhead",
@@ -6273,7 +7100,9 @@
                     "project",
                     "projectName",
                     "promises",
-                    "tasks"
+                    "talkLabel",
+                    "tasks",
+                    "waitingLabel"
                   ],
                   "type": "object"
                 }
@@ -6308,6 +7137,24 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "labels": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "ok": {
                       "type": "boolean"
                     },
@@ -6331,6 +7178,7 @@
                     }
                   },
                   "required": [
+                    "labels",
                     "ok",
                     "projects"
                   ],
@@ -7200,6 +8048,10 @@
                       "items": {},
                       "type": "array"
                     },
+                    "maybe": {
+                      "items": {},
+                      "type": "array"
+                    },
                     "moments": {
                       "items": {
                         "properties": {
@@ -7429,13 +8281,19 @@
                         "ways"
                       ],
                       "type": "object"
+                    },
+                    "tasks": {
+                      "items": {},
+                      "type": "array"
                     }
                   },
                   "required": [
                     "appointments",
+                    "maybe",
                     "moments",
                     "months",
-                    "person"
+                    "person",
+                    "tasks"
                   ],
                   "type": "object"
                 }
@@ -8063,6 +8921,9 @@
                   },
                   "topic": {
                     "type": "string"
+                  },
+                  "who": {
+                    "type": "string"
                   }
                 },
                 "type": "object"
@@ -8411,6 +9272,84 @@
         ]
       }
     },
+    "/api/v1/people/{id}/tasks": {
+      "post": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "postPeopleIdTasks",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "about": {
+                    "type": "boolean"
+                  },
+                  "task": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "change": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "change"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "Says that a task is about someone or, with `about` false, that it is not though it names them.",
+        "tags": [
+          "Matters"
+        ]
+      }
+    },
     "/api/v1/people/{id}/ties": {
       "post": {
         "description": "Signed in, with a session or a token.",
@@ -8524,6 +9463,166 @@
         "summary": "A photo.",
         "tags": [
           "People"
+        ]
+      }
+    },
+    "/api/v1/plans": {
+      "post": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "postPlans",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "calendar": {
+                    "type": "string"
+                  },
+                  "day": {
+                    "type": "string"
+                  },
+                  "minutes": {
+                    "type": "integer"
+                  },
+                  "people": {
+                    "items": {
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "place": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "file": {
+                      "type": "string"
+                    },
+                    "saved": {
+                      "type": "boolean"
+                    },
+                    "uid": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "saved",
+                    "uid"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `plan`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "Makes an appointment with someone: its iCalendar `file`, and with a `calendar` of an account it is put there too. Nobody is invited.",
+        "tags": [
+          "Moments"
+        ]
+      }
+    },
+    "/api/v1/plans/{uid}": {
+      "delete": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "deletePlansUid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "calendar",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "Takes back an appointment made here from the `calendar` it was put in.",
+        "tags": [
+          "Moments"
         ]
       }
     },
@@ -9471,6 +10570,230 @@
         ]
       }
     },
+    "/api/v1/tasks": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getTasks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "tasks": {
+                      "items": {
+                        "properties": {
+                          "day": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "with": {
+                            "items": {
+                              "properties": {
+                                "hue": {
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "hue",
+                                "id",
+                                "name"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kind",
+                          "title",
+                          "url",
+                          "with"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "tasks"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "The open tasks of the linked OpenTodo, at most 200, with the people each is about; `q` finds words of the title, `person` those about someone, `about=true` those about anyone known.",
+        "tags": [
+          "Matters"
+        ]
+      }
+    },
+    "/api/v1/tasks/{task}/done": {
+      "post": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "postTasksTaskDone",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "done": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "task": {
+                      "properties": {
+                        "day": {
+                          "type": "string"
+                        },
+                        "done": {
+                          "type": "boolean"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "with": {
+                          "items": {
+                            "properties": {
+                              "hue": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "hue",
+                              "id",
+                              "name"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "day",
+                        "id",
+                        "kind",
+                        "title",
+                        "url",
+                        "with"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "task"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "Completes a task in OpenTodo, or with `done` false opens it again.",
+        "tags": [
+          "Matters"
+        ]
+      }
+    },
     "/api/v1/tidy": {
       "get": {
         "description": "Signed in, with a session or a token.",
@@ -9702,6 +11025,65 @@
         "summary": "Says that two people are not the same.",
         "tags": [
           "Tidy"
+        ]
+      }
+    },
+    "/api/v1/ties": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getTies",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ties": {
+                      "items": {
+                        "properties": {
+                          "a": {
+                            "type": "integer"
+                          },
+                          "b": {
+                            "type": "integer"
+                          },
+                          "kind": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "a",
+                          "b",
+                          "kind"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "ties"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "Who is something to whom: `b` is the `kind` of `a`.",
+        "tags": [
+          "People"
         ]
       }
     },
@@ -10063,6 +11445,239 @@
                       },
                       "type": "array"
                     },
+                    "matters": {
+                      "items": {
+                        "properties": {
+                          "mine": {
+                            "items": {
+                              "properties": {
+                                "task": {
+                                  "properties": {
+                                    "day": {
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "with": {
+                                      "items": {
+                                        "properties": {
+                                          "hue": {
+                                            "type": "string"
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "hue",
+                                          "id",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    }
+                                  },
+                                  "required": [
+                                    "day",
+                                    "id",
+                                    "kind",
+                                    "title",
+                                    "with"
+                                  ],
+                                  "type": "object"
+                                }
+                              },
+                              "required": [
+                                "task"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "person": {
+                            "properties": {
+                              "hue": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "hue",
+                              "id",
+                              "name"
+                            ],
+                            "type": "object"
+                          },
+                          "talk": {
+                            "items": {
+                              "properties": {
+                                "note": {
+                                  "properties": {
+                                    "created": {
+                                      "format": "date-time",
+                                      "type": "string"
+                                    },
+                                    "done": {
+                                      "type": "null"
+                                    },
+                                    "id": {
+                                      "type": "integer"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "person": {
+                                      "type": "integer"
+                                    },
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "who": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "created",
+                                    "done",
+                                    "id",
+                                    "kind",
+                                    "name",
+                                    "person",
+                                    "text",
+                                    "who"
+                                  ],
+                                  "type": "object"
+                                },
+                                "task": {
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "with": {
+                                      "items": {
+                                        "properties": {
+                                          "hue": {
+                                            "type": "string"
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "hue",
+                                          "id",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "kind",
+                                    "title",
+                                    "with"
+                                  ],
+                                  "type": "object"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "waiting": {
+                            "items": {
+                              "properties": {
+                                "task": {
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "with": {
+                                      "items": {
+                                        "properties": {
+                                          "hue": {
+                                            "type": "string"
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "hue",
+                                          "id",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "kind",
+                                    "title",
+                                    "with"
+                                  ],
+                                  "type": "object"
+                                }
+                              },
+                              "required": [
+                                "task"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "mine",
+                          "person",
+                          "talk",
+                          "waiting"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "more": {
                       "type": "boolean"
                     },
@@ -10174,6 +11789,7 @@
                     "dates",
                     "day",
                     "hellos",
+                    "matters",
                     "more",
                     "promises",
                     "suggested"
@@ -10384,6 +12000,10 @@
                       },
                       "type": "array"
                     },
+                    "matters": {
+                      "items": {},
+                      "type": "array"
+                    },
                     "more": {
                       "type": "boolean"
                     },
@@ -10444,6 +12064,7 @@
                     "dates",
                     "day",
                     "hellos",
+                    "matters",
                     "more",
                     "promises",
                     "suggested"
@@ -10756,6 +12377,10 @@
     {
       "description": "What to remember, to talk about next time, to do for them and to give them.",
       "name": "Notes"
+    },
+    {
+      "description": "What is open between the owner and someone: the notes here and the tasks about them in OpenTodo.",
+      "name": "Matters"
     },
     {
       "description": "Birthdays, anniversaries and other days of the year.",

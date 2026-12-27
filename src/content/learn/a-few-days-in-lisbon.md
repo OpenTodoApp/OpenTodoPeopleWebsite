@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 title: "A few days in Lisbon"
 need: "I was there for a week, and only on the plane home I remembered that Carlo had moved there."
 summary: "Look a place up before you go: who lives there, what you spoke of, and what you said you would bring."

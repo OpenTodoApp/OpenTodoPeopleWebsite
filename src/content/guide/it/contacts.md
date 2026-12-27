@@ -1,6 +1,6 @@
 ---
 title: "Contatti"
-order: 17
+order: 18
 ---
 
 ## Sul telefono
@@ -18,6 +18,13 @@ Serve un indirizzo https.
 
 ## Rubriche altrove
 
-In **Impostazioni › Contatti** aggiungi una rubrica che hai su iCloud, Fastmail, Nextcloud o un altro server CardDAV. People la legge ogni tanto, aggiunge chi è nuovo, e non ci scrive mai. Per iCloud e altri, crea una password per le app sul loro sito.
+In **Impostazioni › Contatti** aggiungi una rubrica che hai su iCloud, Fastmail, Nextcloud o un altro server CardDAV. People la legge ogni tanto e non ci scrive mai. Per iCloud l’indirizzo è `https://contacts.icloud.com`, il nome utente è il tuo Apple Account, e la password è una per le app, creata su account.apple.com.
+
+**Chi arriva qui** lo dici tu:
+
+- **Chi scelgo io**: vedi tutti quelli che contiene, li cerchi per nome e spunti chi vuoi. Chi c’è già è segnato. Nessuno arriva finché non scegli, e nessuno di nuovo arriva da solo.
+- **Tutti**: chi è nuovo lì si aggiunge qui.
+
+**Scegli**, accanto alla rubrica, lo cambia dopo. Togliere qualcuno dalla scelta non lo toglie da People.
 
 Se qualcuno arriva due volte, [ordine](/it/docs/guide/tidy/) lo trova.

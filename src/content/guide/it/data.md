@@ -1,13 +1,13 @@
 ---
 title: "I tuoi dati"
-order: 20
+order: 22
 ---
 
 In **Impostazioni › I tuoi dati**. Tutto quello che c’è qui è tuo, in formati che altre app leggono.
 
 ## Portare dentro le persone
 
-Scegli un file o lascialo sulla pagina. Vedi quante persone contiene prima che si scriva qualcosa.
+Scegli un file o lascialo sulla pagina. Vedi quante persone contiene prima che si scriva qualcosa, e **Scegli chi** ne prende solo alcune.
 
 - **Contatti (.vcf)**: da un telefono, iCloud, Google o un programma di posta.
 - **Una tabella (.csv)**: da Google, Outlook, LinkedIn, Dex, Clay, o un tuo foglio di calcolo. Di’ che cos’è ogni colonna; quelle solite sono riconosciute.

@@ -1,6 +1,6 @@
 ---
 title: "Cerchie"
-order: 6
+order: 7
 ---
 
 Una cerchia è un gruppo di persone con un ritmo: ogni quanto vorresti sentirle.

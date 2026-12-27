@@ -1,6 +1,6 @@
 ---
 title: "Search"
-order: 9
+order: 10
 ---
 
 Looks in people, moments and notes at once. Press **/** anywhere.

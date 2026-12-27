@@ -1,6 +1,6 @@
 ---
 title: "Places"
-order: 8
+order: 9
 ---
 
 Who lives where, to know whom to see when you travel.

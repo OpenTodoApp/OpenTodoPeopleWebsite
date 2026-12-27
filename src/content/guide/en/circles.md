@@ -1,6 +1,6 @@
 ---
 title: "Circles"
-order: 6
+order: 7
 ---
 
 A circle is a group of people with a rhythm: how often you would like to be in touch.

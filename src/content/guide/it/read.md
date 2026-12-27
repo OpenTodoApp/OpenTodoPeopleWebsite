@@ -1,6 +1,6 @@
 ---
 title: "Con OpenTodo Read"
-order: 15
+order: 16
 ---
 
 [OpenTodo Read](https://read.open-todo.app) tiene quello che leggi. Collegati, la pagina di chi ama il jazz mostra quello che hai conservato sul jazz: qualcosa da mandare, o di cui parlare.

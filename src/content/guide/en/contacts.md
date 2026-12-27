@@ -1,6 +1,6 @@
 ---
 title: "Contacts"
-order: 17
+order: 18
 ---
 
 ## On your phone
@@ -18,6 +18,13 @@ It needs an https address.
 
 ## Address books elsewhere
 
-In **Settings › Contacts** add an address book you have at iCloud, Fastmail, Nextcloud or another CardDAV server. People reads it now and then, adds who is new, and never writes there. For iCloud and others, make a password for apps on their site.
+In **Settings › Contacts** add an address book you have at iCloud, Fastmail, Nextcloud or another CardDAV server. People reads it now and then and never writes there. For iCloud the address is `https://contacts.icloud.com`, the user name is your Apple Account, and the password is one for apps, made at account.apple.com.
+
+**Who comes across** is yours to say:
+
+- **Whom I choose**: you see everyone in it, find them by name, and tick those you want. Who is here already is marked. Nobody comes until you choose, and nobody new comes by itself.
+- **Everyone**: who is new there is added here.
+
+**Choose**, beside the address book, changes it later. Taking someone out of the choice does not remove them from People.
 
 If someone comes in twice, [tidy](/docs/guide/tidy/) finds them.

@@ -1,6 +1,6 @@
 ---
 title: "Connected apps"
-order: 19
+order: 21
 ---
 
 Let an assistant, a terminal or a script use your People. Each gets a token of its own, which you can remove at any time in **Settings › Connected apps**.

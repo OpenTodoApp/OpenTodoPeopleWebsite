@@ -1,6 +1,6 @@
 ---
 title: "Privacy"
-order: 11
+order: 12
 ---
 
 What you write here is about other people, who did not ask to be written about. People is made so that it stays with you.

@@ -3,11 +3,16 @@ title: "Promesse"
 order: 5
 ---
 
-Quello che hai detto che avresti fatto per qualcuno, e quello che gli altri hanno detto che avrebbero fatto per te.
+Quello che hai detto che avresti fatto per qualcuno, e quello che gli altri hanno detto che avrebbero fatto per te. Con [OpenTodo](/it/docs/guide/opentodo/) collegato, tra loro ci sono le sue attività aperte che riguardano le persone.
+
+## Per giorno o per persona
+
+- **Per giorno**: quello che tocca a te, poi quello che aspetti dagli altri, il più vicino per primo.
+- **Per persona**: ciascuna con tutto quello che è in sospeso, anche ciò di cui parlare. **Quando vi parlate** apre la [pagina per parlarvi](/it/docs/guide/matters/).
 
 ## Scriverne una
 
-Dilla nel [campo unico](/it/docs/guide/capture/): «Mando la ricetta ad Anna entro venerdì». O premi **+** accanto a Promesse nella pagina di una persona. Il giorno non serve: molte promesse non ce l’hanno.
+Dilla nel [campo unico](/it/docs/guide/capture/): «Mando la ricetta ad Anna entro venerdì». O premi **+** accanto a **Tocca a te**, o ad **Aspetti da**, nella pagina di una persona. Il giorno non serve: molte promesse non ce l’hanno.
 
 ## Mantenerla
 

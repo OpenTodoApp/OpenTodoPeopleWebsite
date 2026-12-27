@@ -1,6 +1,6 @@
 ---
 title: "With OpenTodo"
-order: 14
+order: 15
 ---
 
 [OpenTodo](https://open-todo.app) holds what you do; People holds who you know. Connected, neither copies the other: a promise is a task there and a promise here, and it is done once.
@@ -22,6 +22,7 @@ You choose which of these, and the project they go to.
 
 ## From OpenTodo to People
 
+- **Open tasks about someone**, on their page, beside their appointments and [when you talk](/docs/guide/matters/). A label with their name, or their name in the title, is enough: they need no account.
 - **Appointments** of your OpenTodo calendar, when they name someone you know. Today shows them with what to remember, and asks after whether you met.
 - **Completed tasks** such as “Call Marta” are proposed as moments.
 

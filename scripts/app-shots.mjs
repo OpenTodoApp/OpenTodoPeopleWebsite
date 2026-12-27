@@ -30,10 +30,12 @@ const W = {
   en: {
     dinner: 'Dinner with Nina yesterday, I’ll send her the recipe by Friday. Next time ask about the exam',
     did: 'I did',
+    plan: 'Plan to meet',
   },
   it: {
     dinner: 'Cena con Nina ieri, le mando la ricetta entro venerdì. La prossima volta chiedi dell’esame',
     did: 'Fatto',
+    plan: 'Organizza un incontro',
   },
 }[lang];
 const PHONE = { width: 390, height: 780 };
@@ -42,12 +44,16 @@ const field = (page) => page.locator('main textarea').first();
 const down = (y) => (page) => page.evaluate((to) => window.scrollTo(0, to), y);
 /** The same on a computer, where the page scrolls inside the window. */
 const along = (y) => (page) => page.locator('main').evaluate((m, to) => { (m.closest('[class*=overflow]') ?? m).scrollTop = to; m.scrollTop = to; }, y);
+const plan = async (page) => { await page.locator('main button[aria-haspopup=menu]').last().click(); await page.getByRole('menuitem', { name: W.plan }).click(); await page.waitForTimeout(500); };
 /** [name, size, address, what to do there, the server]. */
 const SCENES = [
   ['wide-today', WIDE, '/'],
   ['phone-today', PHONE, '/'],
   ['wide-person', WIDE, '/people/1'],
   ['phone-person', PHONE, '/people/1'],
+  ['wide-talk', WIDE, 'Yusuf Demir/talk'],
+  ['phone-talk', PHONE, 'Yusuf Demir/talk'],
+  ['phone-plan', PHONE, 'Yusuf Demir', plan],
   ['wide-orbit', WIDE, '/orbit'],
   ['phone-orbit', PHONE, '/orbit'],
   ['wide-people', WIDE, '/people'],
@@ -73,6 +79,7 @@ const SCENES = [
   ['phone-opentodo', PHONE, '/settings/opentodo', undefined, 'own'],
   ['phone-notifications', PHONE, '/settings/notifications', undefined, 'own'],
   ['wide-apps', WIDE, '/settings/tokens', undefined, 'own'],
+  ['learn-plan', WIDE, 'Yusuf Demir', plan],
   ['learn-coming', WIDE, '/', along(620)],
   ['learn-circles', WIDE, '/circles'],
   ['learn-promises', WIDE, '/promises'],
@@ -104,6 +111,13 @@ const made = await fetch(`${OWN}/api/v1/setup`, { method: 'POST', headers: { Ori
 if (!made.ok) throw new Error(`the account: ${made.status}`);
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 const failed = [];
+/** An address, or the page of someone by their name. */
+const place = async (ctx, address) => {
+  if (address.startsWith('/')) return address;
+  const [name, more] = address.split('/');
+  const { people } = await (await ctx.request.get('/api/v1/people')).json();
+  return `/people/${people.find((p) => p.name === name).id}${more ? `/${more}` : ''}`;
+};
 try {
   for (const colorScheme of process.env.SCHEME ? [process.env.SCHEME] : ['light', 'dark']) {
     // One sandbox and one sign-in for all the scenes: the app limits how many of each a minute.
@@ -122,7 +136,7 @@ try {
       try {
         const page = await ctx.newPage();
         page.setDefaultTimeout(5000);
-        await page.goto(address);
+        await page.goto(await place(ctx, address));
         await page.waitForTimeout(600);
         await page.evaluate(() => document.querySelectorAll('p[role=status].bg-info-soft').forEach((p) => { p.style.display = 'none'; }));
         await act?.(page);

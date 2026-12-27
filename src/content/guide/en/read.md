@@ -1,6 +1,6 @@
 ---
 title: "With OpenTodo Read"
-order: 15
+order: 16
 ---
 
 [OpenTodo Read](https://read.open-todo.app) keeps what you read. Connected, the page of someone who likes jazz shows what you kept about jazz: something to send them, or to talk about.

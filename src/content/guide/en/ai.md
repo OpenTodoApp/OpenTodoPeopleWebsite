@@ -1,6 +1,6 @@
 ---
 title: "The AI"
-order: 18
+order: 20
 ---
 
 People works in full without one. With an AI of your choice it can read, answer and draft, when you ask.

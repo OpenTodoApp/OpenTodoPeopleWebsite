@@ -6,7 +6,7 @@ test.beforeEach(({ context }) => context.route('https://analytics.pixari.dev/**'
 
 // Every page, at 360 and 1280 px, in light and dark: no serious or critical axe violation (WCAG 2.2 AA),
 // no horizontal scroll, no error in the console (which includes anything the CSP refuses).
-const pages = ['/', '/run/', '/run/install/', '/agents/', '/features/', '/learn/', '/learn/keep-in-touch/', '/learn/dinner-tonight/', '/learn/a-present-in-time/', '/learn/from-your-contacts/', '/learn/a-few-days-in-lisbon/', '/learn/the-one-who-plays-the-sax/', '/learn/tell-your-assistant/', '/docs/', '/docs/agents-without-a-key/', '/docs/claude/', '/docs/guide/', '/docs/guide/orbit/', '/docs/api/', '/docs/api/people/', '/support/', '/contact/', '/privacy/', '/404.html', '/it/', '/it/features/', '/it/run/', '/it/support/', '/it/contact/', '/it/privacy/', '/it/docs/guide/', '/it/docs/guide/capture/'];
+const pages = ['/', '/run/', '/run/install/', '/agents/', '/features/', '/learn/', '/learn/keep-in-touch/', '/learn/dinner-tonight/', '/learn/before-you-talk/', '/learn/a-present-in-time/', '/learn/from-your-contacts/', '/learn/a-few-days-in-lisbon/', '/learn/the-one-who-plays-the-sax/', '/learn/tell-your-assistant/', '/docs/', '/docs/agents-without-a-key/', '/docs/claude/', '/docs/guide/', '/docs/guide/orbit/', '/docs/guide/integrations/', '/docs/api/', '/docs/api/people/', '/support/', '/contact/', '/privacy/', '/404.html', '/it/', '/it/features/', '/it/run/', '/it/support/', '/it/contact/', '/it/privacy/', '/it/docs/guide/', '/it/docs/guide/capture/'];
 for (const scheme of ['light', 'dark'] as const) {
   for (const width of [360, 1280]) {
     test.describe(`${scheme} ${width}px`, () => {
