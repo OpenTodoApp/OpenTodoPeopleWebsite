@@ -101,6 +101,11 @@ export const it: Words = {
       ['Qualcuno ha scritto di te?', 'People gira sui server di chi lo usa, e il progetto non può vedere che cosa scrivono. Chiedi a chi lo tiene.'],
     ],
   },
+  impressum: {
+    description: 'Le note legali (Impressum) di people.open-todo.app: chi è responsabile di questo sito, il suo indirizzo postale e l’email a cui scrivere.',
+    lede: 'Le note legali di people.open-todo.app: chi è responsabile di questo sito e come contattarlo.',
+    privacyHtml: 'Cosa fa questo sito con i tuoi dati è nell’<a href="{privacy}">informativa sulla privacy</a>.',
+  },
   privacy: {
     title: 'Informativa sulla privacy',
     description: 'Che cosa fanno OpenTodo People, la demo e questo sito dei tuoi dati e di quelli delle persone di cui scrivi: restano sul tuo server, e niente va a chi lo sviluppa né a terzi.',

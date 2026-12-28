@@ -5,7 +5,7 @@ import fs from 'node:fs';
 
 const base = process.env.SITE_URL ?? 'http://127.0.0.1:4321';
 const only = process.argv.slice(2); // names, for some of them
-const pages = { home: '/', run: '/run/', install: '/run/install/', agents: '/agents/', features: '/features/', learn: '/learn/', 'learn-case': '/learn/keep-in-touch/', docs: '/docs/agents-without-a-key/', claude: '/docs/claude/', guide: '/docs/guide/', 'guide-page': '/docs/guide/orbit/', api: '/docs/api/people/', support: '/support/', contact: '/contact/', privacy: '/privacy/', 'it-home': '/it/', 'it-features': '/it/features/', 'it-run': '/it/run/', 'it-support': '/it/support/', 'it-contact': '/it/contact/', 'it-privacy': '/it/privacy/', 'it-guide': '/it/docs/guide/' };
+const pages = { home: '/', run: '/run/', install: '/run/install/', agents: '/agents/', features: '/features/', learn: '/learn/', 'learn-case': '/learn/keep-in-touch/', docs: '/docs/agents-without-a-key/', claude: '/docs/claude/', guide: '/docs/guide/', 'guide-page': '/docs/guide/orbit/', api: '/docs/api/people/', support: '/support/', contact: '/contact/', privacy: '/privacy/', impressum: '/impressum/', 'it-home': '/it/', 'it-features': '/it/features/', 'it-run': '/it/run/', 'it-support': '/it/support/', 'it-contact': '/it/contact/', 'it-privacy': '/it/privacy/', 'it-impressum': '/it/impressum/', 'it-guide': '/it/docs/guide/' };
 fs.mkdirSync('shots', { recursive: true });
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 for (const width of [390, 1280]) {

@@ -105,6 +105,11 @@ export const en = {
       ['Somebody wrote about you?', 'People runs on the servers of those who use it, and the project cannot see what they write. Ask the person who keeps it.'],
     ] as [string, string][],
   },
+  impressum: {
+    description: 'The legal notice (Impressum) of people.open-todo.app: who is responsible for this website, their postal address and the email address to reach them.',
+    lede: 'The legal notice of people.open-todo.app: who is responsible for this website and how to reach them.',
+    privacyHtml: 'What this website does with your data is in the <a href="{privacy}">privacy policy</a>.',
+  },
   privacy: {
     title: 'Privacy policy',
     description: 'What OpenTodo People, its demo and this website do with your data and that of the people you write about: it stays on your server, and nothing is sent to the developer or to third parties.',
